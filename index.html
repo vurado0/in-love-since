@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5ede0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151010" media="(prefers-color-scheme: dark)">
+<meta name="description" content="海翔とこよみ、2026年5月10日から。">
+<title>海翔+こよみ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238c1c2e' d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{
+  --bg:#f5ede0; --paper:#fffaf2; --ink:#2b1e1b; --muted:#6b5852;
+  --red:#8c1c2e; --rose:#c48b93; --rose-soft:#f0dcd9; --line:#dccab7;
+  --flap:#1e1816; --flap-2:#2a2220; --flap-ink:#f3e8d3; --hinge:#000;
+  --dot:rgba(140,28,46,.10);
+  --sans:"Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;
+  --round:"Zen Maru Gothic","Zen Kaku Gothic New",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#151010; --paper:#1f1817; --ink:#f2e6d5; --muted:#b9a79a;
+    --red:#e8808d; --rose:#a9737b; --rose-soft:#3a2729; --line:#3d302c;
+    --flap:#0c0909; --flap-2:#171111; --flap-ink:#f3e8d3; --hinge:#000;
+    --dot:rgba(232,128,141,.08);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6;
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1.3px);
+  background-size:18px 18px;
+  overflow-x:hidden;
+}
+main{max-width:46rem; margin:0 auto; padding:1.25rem 1rem 3rem}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+header{display:flex; align-items:stretch; justify-content:space-between; gap:1rem; margin-bottom:1rem}
+.title-block{min-width:0}
+.kicker{margin:0; font-size:.75rem; letter-spacing:.25em; color:var(--muted); font-weight:700}
+h1{
+  margin:.1rem 0 .2rem; font-family:var(--round); font-weight:900;
+  font-size:clamp(2.2rem, 10vw, 3.4rem); line-height:1.15; letter-spacing:.04em;
+}
+h1 .plus{color:var(--red); margin:0 .08em; font-weight:700}
+.since{margin:0; color:var(--muted); font-size:.9rem}
+.tate{margin:0; flex:none; display:flex; border-left:2px solid var(--red); padding-left:.6rem}
+.tate span{
+  writing-mode:vertical-rl; text-orientation:mixed;
+  font-family:var(--round); font-weight:700; font-size:.95rem; letter-spacing:.2em; color:var(--red);
+}
+
+/* ---------- departure board strip ---------- */
+.board-strip{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px;
+  background:var(--flap-2); border:1px solid var(--flap); border-radius:10px; overflow:hidden;
+  margin-bottom:1rem;
+}
+.board-strip div{background:var(--flap); color:var(--flap-ink); padding:.45rem .6rem; min-width:0}
+.board-strip dt{font-size:.65rem; letter-spacing:.2em; opacity:.75}
+.board-strip dd{margin:0; font-weight:700; font-size:.85rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+@media (max-width:34rem){ .board-strip{grid-template-columns:repeat(2, minmax(0,1fr))} }
+
+/* ---------- cards ---------- */
+section{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:16px;
+  padding:1.1rem 1rem 1.2rem; margin-bottom:1rem;
+}
+h2{
+  display:flex; align-items:baseline; gap:.6rem; margin:0 0 .9rem;
+  font-family:var(--round); font-weight:700; font-size:1.1rem;
+}
+h2 .no{
+  font-family:var(--sans); font-weight:900; font-size:.7rem; letter-spacing:.15em;
+  border:1.5px solid currentColor; border-radius:999px; padding:.05rem .5rem; color:var(--red);
+}
+
+/* ---------- split-flap ---------- */
+.flaps{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end;
+  gap:.6rem .7rem; font-weight:700; line-height:1;
+}
+.grp{display:flex; flex-direction:column; align-items:center; gap:.35rem}
+.digits{display:flex; gap:.06em}
+.unit{font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:.1em}
+.hero .flaps{font-size:clamp(1.6rem, 9vw, 3.1rem)}
+.small .flaps{font-size:clamp(1.35rem, 7vw, 2.1rem)}
+.flap{
+  position:relative; display:inline-block; width:.76em; height:1.2em;
+  perspective:5em; border-radius:.12em; background:var(--flap); color:var(--flap-ink);
+  box-shadow:0 .06em 0 var(--flap-2), 0 .1em .25em rgba(0,0,0,.18);
+}
+.half{position:absolute; left:0; right:0; height:50%; overflow:hidden; background:var(--flap)}
+.half.top{top:0; border-radius:.12em .12em 0 0; transform-origin:50% 100%}
+.half.bottom{bottom:0; border-radius:0 0 .12em .12em; transform-origin:50% 0; background:var(--flap-2)}
+.half .g{display:block; height:200%; line-height:1.2em; text-align:center; font-variant-numeric:tabular-nums}
+.half.bottom .g{transform:translateY(-50%)}
+.half.fold{z-index:2; backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.flap::after{content:""; position:absolute; left:0; right:0; top:50%; height:2px; margin-top:-1px; background:var(--hinge); z-index:3}
+
+.hero .now{margin:.9rem 0 0; text-align:center; font-size:.85rem; color:var(--muted)}
+.hero .now b{color:var(--ink); white-space:nowrap}
+
+/* ---------- tiles ---------- */
+.tiles{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.6rem}
+@media (min-width:36rem){ .tiles{grid-template-columns:repeat(4, minmax(0,1fr))} }
+.tile{
+  border:1.5px solid var(--line); border-radius:12px; padding:.6rem .7rem .55rem;
+  background:var(--bg); min-width:0;
+}
+.tile.wide{grid-column:1 / -1}
+.tile .cap{margin:0; font-size:.72rem; font-weight:700; color:var(--muted); letter-spacing:.08em}
+.tile .val{
+  margin:.1rem 0 0; font-weight:900; font-size:clamp(1.3rem, 5.4vw, 1.75rem); line-height:1.2;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.tile .val small{font-size:.55em; font-weight:700; margin:0 .15em}
+.tile.wide .val{font-size:clamp(1.6rem, 8vw, 2.4rem)}
+.tile.mark{border-color:var(--red); border-width:2px}
+.tile.mark .cap::before{content:"♥ "; color:var(--red)}
+
+/* ---------- anniversary ---------- */
+.ann{display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; justify-items:center}
+.ring{position:relative; width:min(15rem, 70vw); aspect-ratio:1}
+.ring svg{display:block; width:100%; height:100%}
+.ring .track{fill:none; stroke:var(--muted); stroke-width:2; stroke-dasharray:1 5; stroke-linecap:round; opacity:.7}
+.ring .prog{fill:none; stroke:var(--red); stroke-width:13; stroke-linecap:round}
+.ring .tick{stroke:var(--muted); stroke-width:2}
+.ring .tick.done{stroke:var(--ink); stroke-width:3.5}
+.ring .mid{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center}
+.ring .pct{font-weight:900; font-size:clamp(1.9rem, 9vw, 2.6rem); line-height:1; font-variant-numeric:tabular-nums}
+.ring .pct small{font-size:.5em; margin-left:.05em}
+.ring .lbl{font-size:.8rem; font-weight:700; color:var(--muted); margin-top:.35rem}
+.ring .sub{font-size:.75rem; color:var(--muted)}
+.ann-text{text-align:center; width:100%}
+.ann-text .lead{margin:0 0 .6rem; font-family:var(--round); font-weight:700; font-size:1.05rem}
+.ann-text .target{margin:.7rem 0 0; font-size:.85rem; color:var(--muted)}
+.celebrate{
+  display:none; margin:0 0 .9rem; padding:.7rem 1rem; text-align:center;
+  border:2px dashed var(--red); border-radius:12px; background:var(--rose-soft);
+  font-family:var(--round); font-weight:900; font-size:clamp(1.3rem, 6vw, 1.8rem); color:var(--red);
+}
+.celebrate.on{display:block}
+
+/* ---------- year grid ---------- */
+.year{display:grid; grid-template-columns:auto repeat(31, minmax(0,1fr)) 1.1rem; gap:3px 2px; align-items:center}
+.year .rl{font-size:.68rem; font-weight:700; color:var(--muted); white-space:nowrap; padding-right:.35rem; line-height:1.1}
+.year .rl b{color:var(--ink); font-weight:900}
+.year .rl.cur{color:var(--ink); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:2px}
+.year .rc{font-size:.75rem; font-weight:900; text-align:right; color:var(--ink)}
+.dot{display:block; width:100%; aspect-ratio:1; border-radius:50%; border:1.5px solid var(--muted); opacity:.75}
+.dot.p{background:var(--red); border-color:var(--red); opacity:1}
+.dot.t{border:0; opacity:1; color:var(--red); position:relative}
+.dot.t svg{position:absolute; left:-30%; top:-30%; width:160%; height:160%; overflow:visible}
+.dot.t svg path{fill:currentColor; stroke:var(--ink); stroke-width:1.5}
+.legend{display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.8rem 0 0; padding:0; list-style:none; font-size:.78rem; color:var(--muted)}
+.legend li{display:flex; align-items:center; gap:.35rem}
+.legend .dot{width:.75rem; height:.75rem}
+.legend .dot.t svg{left:-25%; top:-25%; width:150%; height:150%}
+.year-sum{margin:.5rem 0 0; font-size:.85rem}
+
+/* ---------- milestones ---------- */
+.ms{list-style:none; margin:0; padding:0; display:grid; gap:.45rem}
+.ms li{
+  display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:center; gap:.6rem;
+  border:1.5px solid var(--line); border-radius:12px; padding:.5rem .7rem; background:var(--bg);
+}
+.ms .ic{
+  width:1.7rem; height:1.7rem; border-radius:50%; display:grid; place-items:center;
+  font-weight:900; font-size:.9rem; border:2px solid var(--muted); color:var(--muted);
+}
+.ms .done .ic{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.ms .next{border:2px solid var(--red)}
+.ms .next .ic{border-color:var(--red); color:var(--red)}
+.ms .n{font-weight:900; font-size:1.1rem; font-variant-numeric:tabular-nums}
+.ms .n em{font-style:normal; font-size:.72rem; font-weight:700; color:var(--muted); margin-left:.4rem}
+.ms .d{display:block; font-size:.78rem; color:var(--muted)}
+.ms .st{font-size:.8rem; font-weight:700; text-align:right; white-space:nowrap}
+.ms .done .st{font-weight:900}
+.ms .next .st{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px}
+.ms .done .n{text-decoration:line-through; text-decoration-thickness:1px; text-decoration-color:var(--muted)}
+
+footer{text-align:center; font-size:.75rem; color:var(--muted); margin-top:1.5rem}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="title-block">
+      <p class="kicker">IN LOVE SINCE</p>
+      <h1>海翔<span class="plus" aria-label="と">+</span>こよみ</h1>
+      <p class="since"><span class="nw">2026年5月10日 0:00</span> <span class="nw">（マドリード時間）から</span></p>
+    </div>
+    <p class="tate" aria-hidden="true"><span>令和八年五月十日より</span></p>
+  </header>
+
+  <dl class="board-strip" aria-label="ふたりの運航情報">
+    <div><dt>便名</dt><dd>KT 0510</dd></div>
+    <div><dt>出発</dt><dd class="num">2026.05.10 00:00</dd></div>
+    <div><dt>行先</dt><dd id="bs-dest">一周年</dd></div>
+    <div><dt>状態</dt><dd id="bs-status">運航中 ♥</dd></div>
+  </dl>
+
+  <section class="hero" aria-labelledby="h-hero">
+    <h2 id="h-hero"><span class="no">01</span>付き合ってから</h2>
+    <div class="flaps" id="hero-flaps" aria-hidden="true"></div>
+    <p class="sr" id="hero-sr"></p>
+    <p class="now">いま（マドリード）：<b class="num" id="now">—</b></p>
+  </section>
+
+  <section aria-labelledby="h-units">
+    <h2 id="h-units"><span class="no">02</span>いろんな単位で</h2>
+    <div class="tiles">
+      <div class="tile mark wide"><p class="cap">カレンダーで</p><p class="val" id="t-md">—</p></div>
+      <div class="tile"><p class="cap">週</p><p class="val" id="t-w">—</p></div>
+      <div class="tile"><p class="cap">合計日数</p><p class="val" id="t-d">—</p></div>
+      <div class="tile"><p class="cap">合計時間</p><p class="val" id="t-h">—</p></div>
+      <div class="tile"><p class="cap">合計分数</p><p class="val" id="t-m">—</p></div>
+      <div class="tile wide"><p class="cap">合計秒数（毎秒更新）</p><p class="val" id="t-s">—</p></div>
+    </div>
+  </section>
+
+  <section class="small" aria-labelledby="h-ann">
+    <h2 id="h-ann"><span class="no">03</span><span id="ann-title">一周年まで</span></h2>
+    <p class="celebrate" id="celebrate" role="status"></p>
+    <div class="ann">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="86"/>
+          <g id="ticks"></g>
+          <circle class="prog" id="prog" cx="100" cy="100" r="86" transform="rotate(-90 100 100)"/>
+        </svg>
+        <div class="mid">
+          <div class="pct" id="pct">—</div>
+          <div class="lbl" id="pct-lbl">一周年まで</div>
+          <div class="sub num" id="pct-sub"></div>
+        </div>
+      </div>
+      <div class="ann-text">
+        <p class="lead" id="ann-lead">一周年まで あと</p>
+        <div class="flaps" id="ann-flaps" aria-hidden="true"></div>
+        <p class="sr" id="ann-sr"></p>
+        <p class="target" id="ann-target"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-year">
+    <h2 id="h-year"><span class="no">04</span><span id="year-title">1年目</span></h2>
+    <div class="year" id="year" role="img" aria-label=""></div>
+    <ul class="legend">
+      <li><span class="dot p"></span>過ぎた日（塗りつぶし）</li>
+      <li><span class="dot t"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></span><b>今日（ハート）</b></li>
+      <li><span class="dot"></span>これから（白丸）</li>
+      <li><b>✓</b> その月は完了</li>
+    </ul>
+    <p class="year-sum" id="year-sum"></p>
+  </section>
+
+  <section aria-labelledby="h-ms">
+    <h2 id="h-ms"><span class="no">05</span>マイルストーン</h2>
+    <ul class="ms" id="ms"></ul>
+  </section>
+
+  <footer>♥ すべてマドリード時間（Europe/Madrid）で計算しています</footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const TZ = 'Europe/Madrid';
+  const START = Date.parse('2026-05-10T00:00:00+02:00');
+  const DAY = 86400000;
+  const WD = ['日', '月', '火', '水', '木', '金', '土'];
+  const KANJI = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const BASE_MILESTONES = [200, 250, 300, 365, 500, 1000];
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = (id) => document.getElementById(id);
+  const fmtN = (n) => n.toLocaleString('ja-JP');
+  const pad = (n, w = 2) => String(n).padStart(w, '0');
+
+  // ---------- time helpers (absolute timestamps → Madrid wall clock) ----------
+  const partsFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric',
+    hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23'
+  });
+  function madrid(ts) {
+    const o = {};
+    for (const p of partsFmt.formatToParts(ts)) if (p.type !== 'literal') o[p.type] = Number(p.value);
+    if (o.hour === 24) o.hour = 0;
+    return { y: o.year, m: o.month, d: o.day, h: o.hour, mi: o.minute, s: o.second };
+  }
+  const dayNo = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / DAY);
+  const fromDayNo = (n) => {
+    const t = new Date(n * DAY);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), w: t.getUTCDay() };
+  };
+  const jpDate = (n) => { const x = fromDayNo(n); return `${x.y}年${x.m}月${x.d}日（${WD[x.w]}）`; };
+  const START_DAY = dayNo(2026, 5, 10);
+  // Anniversaries are always 10 May 00:00 in Madrid (CEST, +02:00).
+  const annivTs = (n) => Date.parse(`${2026 + n}-05-10T00:00:00+02:00`);
+  const annivDay = (n) => dayNo(2026 + n, 5, 10);
+  const annivName = (n) => (n <= 10 ? KANJI[n] : String(n)) + '周年';
+
+  // ---------- split-flap ----------
+  function makeHalf(cls, ch) {
+    const h = document.createElement('span');
+    h.className = 'half ' + cls;
+    const g = document.createElement('span');
+    g.className = 'g';
+    g.textContent = ch;
+    h.appendChild(g);
+    return h;
+  }
+  function makeCell(ch) {
+    const c = document.createElement('span');
+    c.className = 'flap';
+    c._v = ch;
+    c._top = makeHalf('top', ch);
+    c._bot = makeHalf('bottom', ch);
+    c._folds = null;
+    c.append(c._top, c._bot);
+    return c;
+  }
+  function setStatic(cell, ch) {
+    cell._top.firstChild.textContent = ch;
+    cell._bot.firstChild.textContent = ch;
+  }
+  function flip(cell, to) {
+    const from = cell._v;
+    if (from === to) return;
+    cell._v = to;
+    if (cell._folds) { cell._folds.forEach((f) => f.remove()); cell._folds = null; }
+    if (reduceMotion.matches || document.hidden || typeof cell.animate !== 'function') {
+      setStatic(cell, to);
+      return;
+    }
+    cell._top.firstChild.textContent = to;
+    cell._bot.firstChild.textContent = from;
+    const ft = makeHalf('top fold', from);
+    const fb = makeHalf('bottom fold', to);
+    cell.append(ft, fb);
+    cell._folds = [ft, fb];
+    ft.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }],
+      { duration: 170, easing: 'ease-in', fill: 'forwards' });
+    const a = fb.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }],
+      { duration: 170, delay: 170, easing: 'ease-out', fill: 'both' });
+    a.finished.then(() => {
+      if (cell._folds && cell._folds[1] === fb) {
+        cell._bot.firstChild.textContent = to;
+        ft.remove(); fb.remove(); cell._folds = null;
+      }
+    }).catch(() => {});
+  }
+  function makeBoard(container, groups) {
+    const board = {};
+    for (const g of groups) {
+      const wrap = document.createElement('div');
+      wrap.className = 'grp';
+      const digits = document.createElement('div');
+      digits.className = 'digits';
+      const unit = document.createElement('span');
+      unit.className = 'unit';
+      unit.textContent = g.unit;
+      wrap.append(digits, unit);
+      container.appendChild(wrap);
+      board[g.key] = {
+        width: g.width,
+        set(value) {
+          const str = String(value).padStart(this.width, '0');
+          while (digits.children.length < str.length) digits.prepend(makeCell(' '));
+          while (digits.children.length > str.length) digits.firstChild.remove();
+          [...digits.children].forEach((cell, i) => flip(cell, str[i]));
+        }
+      };
+    }
+    return board;
+  }
+
+  const hero = makeBoard($('hero-flaps'), [
+    { key: 'd', unit: '日', width: 3 },
+    { key: 'h', unit: '時間', width: 2 },
+    { key: 'm', unit: '分', width: 2 },
+    { key: 's', unit: '秒', width: 2 }
+  ]);
+  const ann = makeBoard($('ann-flaps'), [
+    { key: 'd', unit: '日', width: 3 },
+    { key: 'h', unit: '時間', width: 2 },
+    { key: 'm', unit: '分', width: 2 }
+  ]);
+
+  // ---------- ring ----------
+  const R = 86, C = 2 * Math.PI * R;
+  const prog = $('prog');
+  prog.setAttribute('stroke-dasharray', C.toFixed(2));
+  const ticksG = $('ticks');
+  const ticks = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * 2 * Math.PI - Math.PI / 2;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (100 + Math.cos(a) * 72).toFixed(2));
+    l.setAttribute('y1', (100 + Math.sin(a) * 72).toFixed(2));
+    l.setAttribute('x2', (100 + Math.cos(a) * 66).toFixed(2));
+    l.setAttribute('y2', (100 + Math.sin(a) * 66).toFixed(2));
+    l.setAttribute('class', 'tick');
+    ticksG.appendChild(l);
+    ticks.push(l);
+  }
+
+  // ---------- year grid (rebuilt once per day) ----------
+  function renderYear(k, today) {
+    const el = $('year');
+    el.textContent = '';
+    const frag = document.createDocumentFragment();
+    let past = 0;
+    const total = annivDay(k + 1) - annivDay(k);
+    for (let i = 0; i < 12; i++) {
+      const mm0 = 4 + i; // May = 4 (0-based)
+      const y = 2026 + k + Math.floor(mm0 / 12), m = (mm0 % 12) + 1;
+      const rowStart = dayNo(y, m, 10);
+      const ny = 2026 + k + Math.floor((mm0 + 1) / 12), nm = ((mm0 + 1) % 12) + 1;
+      const rowEnd = dayNo(ny, nm, 10);
+      const isCur = today >= rowStart && today < rowEnd;
+      const label = document.createElement('span');
+      label.className = 'rl' + (isCur ? ' cur' : '');
+      label.innerHTML = `<b>${i + 1}</b>ヶ月目 ${m}/10`;
+      frag.appendChild(label);
+      for (let c = 0; c < 31; c++) {
+        const n = rowStart + c;
+        const cell = document.createElement('span');
+        if (n >= rowEnd) { frag.appendChild(cell); continue; }
+        cell.className = 'dot';
+        if (n < today) { cell.classList.add('p'); past++; }
+        else if (n === today) { cell.classList.add('t'); cell.innerHTML = HEART; }
+        cell.title = jpDate(n) + (n < today ? '（過ぎた日）' : n === today ? '（今日）' : '');
+        frag.appendChild(cell);
+      }
+      const check = document.createElement('span');
+      check.className = 'rc';
+      check.textContent = today >= rowEnd ? '✓' : '';
+      if (today >= rowEnd) check.title = `${i + 1}ヶ月目 完了`;
+      frag.appendChild(check);
+    }
+    el.appendChild(frag);
+    const yearLabel = `${k + 1}年目`;
+    $('year-title').textContent = `${yearLabel}のカレンダー（${jpDate(annivDay(k))} 〜）`;
+    $('year-sum').innerHTML = `<b>${yearLabel}</b>：${fmtN(total)}日のうち <b class="num">${fmtN(past)}日</b> 過ぎて、今日は <b class="num">${fmtN(past + 1)}日目</b>。`;
+    el.setAttribute('aria-label', `${yearLabel}：${total}日のうち${past}日経過、今日は${past + 1}日目`);
+  }
+
+  // ---------- milestones (rebuilt once per day) ----------
+  function renderMilestones(days) {
+    const list = BASE_MILESTONES.slice();
+    while (list.filter((n) => n > days).length < 3) {
+      const last = list[list.length - 1];
+      list.push(last < 1000 ? 1000 : last + 500);
+    }
+    const el = $('ms');
+    el.textContent = '';
+    let nextMarked = false;
+    for (const n of list) {
+      const li = document.createElement('li');
+      const reached = days >= n;
+      const isNext = !reached && !nextMarked;
+      if (isNext) nextMarked = true;
+      li.className = reached ? 'done' : isNext ? 'next' : '';
+      const note = n === 365 ? '一周年' : n === 1000 ? '千日' : '';
+      const status = reached
+        ? (days === n ? '✓ 今日 達成！' : '✓ 達成')
+        : (isNext ? `▶ 次 · あと ${fmtN(n - days)}日` : `あと ${fmtN(n - days)}日`);
+      li.innerHTML =
+        `<span class="ic" aria-hidden="true">${reached ? '✓' : isNext ? '▶' : '○'}</span>` +
+        `<span><span class="n">${fmtN(n)}日${note ? `<em>${note}</em>` : ''}</span>` +
+        `<span class="d">${jpDate(START_DAY + n)}</span></span>` +
+        `<span class="st">${status}</span>`;
+      el.appendChild(li);
+    }
+  }
+
+  // ---------- main tick ----------
+  let lastDayKey = null;
+  let lastSrMinute = null;
+
+  function update() {
+    const nowTs = Date.now();
+    const elapsedMs = Math.max(0, nowTs - START);
+    const t = madrid(nowTs);
+    const todayNo = dayNo(t.y, t.m, t.d);
+    const before = nowTs < START;
+    const days = before ? 0 : todayNo - START_DAY; // calendar days in Madrid
+
+    // Hero: calendar days + Madrid wall-clock time of day
+    hero.d.set(days);
+    hero.h.set(before ? 0 : t.h);
+    hero.m.set(before ? 0 : t.mi);
+    hero.s.set(before ? 0 : t.s);
+    $('now').textContent = `${t.y}年${t.m}月${t.d}日（${WD[fromDayNo(todayNo).w]}）${pad(t.h)}:${pad(t.mi)}:${pad(t.s)}`;
+
+    // Tiles
+    let months = (t.y - 2026) * 12 + (t.m - 5);
+    if (t.d < 10) months--;
+    months = Math.max(0, months);
+    const mm0 = 4 + months;
+    const anchor = dayNo(2026 + Math.floor(mm0 / 12), (mm0 % 12) + 1, 10);
+    const restDays = before ? 0 : todayNo - anchor;
+    $('t-md').innerHTML = `${fmtN(months)}<small>ヶ月</small>${fmtN(restDays)}<small>日</small>`;
+    $('t-w').innerHTML = `${fmtN(Math.floor(days / 7))}<small>週</small>${days % 7 ? `+${days % 7}<small>日</small>` : ''}`;
+    $('t-d').innerHTML = `${fmtN(days)}<small>日</small>`;
+    $('t-h').innerHTML = `${fmtN(Math.floor(elapsedMs / 3600000))}<small>時間</small>`;
+    $('t-m').innerHTML = `${fmtN(Math.floor(elapsedMs / 60000))}<small>分</small>`;
+    $('t-s').innerHTML = `${fmtN(Math.floor(elapsedMs / 1000))}<small>秒</small>`;
+
+    // Anniversary
+    let k = 0;
+    while (annivTs(k + 1) <= nowTs) k++;
+    const isAnnivDay = k >= 1 && t.m === 5 && t.d === 10;
+    const nextName = annivName(k + 1);
+    const from = annivTs(k), to = annivTs(k + 1);
+    const frac = before ? 0 : Math.min(1, (nowTs - from) / (to - from));
+    prog.setAttribute('stroke-dashoffset', (C * (1 - frac)).toFixed(3));
+    const pctStr = (Math.floor(frac * 10000) / 100).toFixed(2);
+    $('pct').innerHTML = `${pctStr}<small>%</small>`;
+    $('pct-lbl').textContent = `${nextName}まで`;
+    const yearDays = annivDay(k + 1) - annivDay(k);
+    const yearPassed = Math.max(0, todayNo - annivDay(k));
+    $('pct-sub').textContent = `${fmtN(yearPassed)} / ${fmtN(yearDays)} 日`;
+    ticks.forEach((l, i) => {
+      const mi = 4 + i;
+      const tickDay = dayNo(2026 + k + Math.floor(mi / 12), (mi % 12) + 1, 10);
+      l.setAttribute('class', 'tick' + (todayNo >= tickDay && !before ? ' done' : ''));
+    });
+
+    // Countdown by Madrid wall clock (so it hits zero exactly at 0:00 local)
+    const wallNow = Date.UTC(t.y, t.m - 1, t.d, t.h, t.mi, t.s);
+    const wallTarget = Date.UTC(2026 + k + 1, 4, 10);
+    const leftMin = Math.max(0, Math.floor((wallTarget - wallNow) / 60000));
+    const ld = Math.floor(leftMin / 1440), lh = Math.floor((leftMin % 1440) / 60), lm = leftMin % 60;
+    ann.d.set(ld); ann.h.set(lh); ann.m.set(lm);
+    $('ann-title').textContent = `${nextName}まで`;
+    $('ann-lead').textContent = `${nextName}まで あと`;
+    $('ann-target').textContent = `${jpDate(annivDay(k + 1))} 0:00（マドリード）`;
+    const cel = $('celebrate');
+    if (isAnnivDay) {
+      cel.textContent = `♥ ${annivName(k)}おめでとう！ ♥`;
+      cel.classList.add('on');
+    } else {
+      cel.classList.remove('on');
+    }
+    $('bs-dest').textContent = nextName;
+    $('bs-status').textContent = before ? '出発前' : isAnnivDay ? `到着 ✓ ${annivName(k)}` : '運航中 ♥';
+
+    // Screen-reader text, refreshed once a minute
+    const minuteKey = Math.floor(nowTs / 60000);
+    if (minuteKey !== lastSrMinute) {
+      lastSrMinute = minuteKey;
+      $('hero-sr').textContent = `付き合って${days}日と${t.h}時間${t.mi}分`;
+      $('ann-sr').textContent = `${nextName}まであと${ld}日${lh}時間${lm}分`;
+    }
+
+    // Day-level views
+    const dayKey = `${todayNo}|${k}`;
+    if (dayKey !== lastDayKey) {
+      lastDayKey = dayKey;
+      renderYear(k, before ? START_DAY - 1 : todayNo);
+      renderMilestones(days);
+    }
+  }
+
+  let timer = null;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => { update(); schedule(); }, 1000 - (Date.now() % 1000) + 5);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { update(); schedule(); }
+  });
+
+  update();
+  schedule();
+})();
+</script>
+</body>
+</html>
